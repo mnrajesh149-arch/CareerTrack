@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import { getDatabaseStatus } from './config/db.js'
 import applicationRoutes from './routes/applicationRoutes.js'
+import authRoutes from './routes/authRoutes.js'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 
 export function createApp() {
@@ -20,6 +21,7 @@ export function createApp() {
     })
   })
 
+  app.use('/api/auth', authRoutes)
   app.use('/api/applications', applicationRoutes)
   app.use(notFoundHandler)
   app.use(errorHandler)

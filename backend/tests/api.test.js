@@ -30,15 +30,15 @@ test('health endpoint reports database configuration and connection state honest
   assert.equal(body.status === 'ok', body.database.configured && body.database.state === 'connected')
 })
 
-test('application requests report unavailable when MongoDB is not connected', async () => {
+test('application requests require an authenticated account', async () => {
   const response = await fetch(`${baseUrl}/api/applications`)
   const body = await response.json()
 
-  assert.equal(response.status, 503)
-  assert.equal(body.error, 'Database is not connected')
+  assert.equal(response.status, 401)
+  assert.equal(body.error, 'Please sign in to continue')
 })
 
-test('application input validation runs before database access', async () => {
+test('application endpoints reject unauthenticated writes', async () => {
   const response = await fetch(`${baseUrl}/api/applications`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -46,11 +46,8 @@ test('application input validation runs before database access', async () => {
   })
   const body = await response.json()
 
-  assert.equal(response.status, 400)
-  assert.equal(body.error, 'Validation failed')
-  assert.ok(body.details.some((message) => message.includes('Company')))
-  assert.ok(body.details.some((message) => message.includes('Role')))
-  assert.ok(body.details.some((message) => message.includes('Status')))
+  assert.equal(response.status, 401)
+  assert.equal(body.error, 'Please sign in to continue')
 })
 
 test('unknown routes return a JSON 404 response', async () => {
