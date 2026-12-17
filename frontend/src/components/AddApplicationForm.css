@@ -1,0 +1,24 @@
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2937;
+  text-align: left;
+}
+.add-form h2, .add-form-wide { grid-column: 1 / -1; }
+.add-form h2 { margin: 0; font-size: 18px; }
+.add-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.add-form input, .add-form select, .add-form textarea {
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.add-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
